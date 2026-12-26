@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript. No build step to run it:
 ## Where things are
 - `js/gem.js` the diamond: 57 facets of a round brilliant, with light traced through them in the shader
 - `js/pieces.js` the four models, in millimetres, made from the store's product photos (R0002A, P0002, E0002, C0006)
+- `js/glide.js` one scroll moves one scene; `TRIP` is how long a move takes, `HOLD` the pause after it
 - `js/stage.js` the home page scenes, camera positions, dragging and gold color
 - `js/shop.js` filters and the product view; every piece has its own link (`shop.html#handle`)
 - `tools/build-pages.py` writes `index.html`, `shop.html` and `care.html`. Edit the words there, then run it.

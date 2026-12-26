@@ -1,10 +1,25 @@
 // Home page: one diamond, reset into each piece as the visitor scrolls.
 import * as THREE from '../vendor/three.module.min.js';
+import { createGlide } from './glide.js';
 import { buildPieces, metal, clamp, ease } from './pieces.js';
 
 const story = document.querySelector('.story'), canvas = document.querySelector('.story canvas');
 const scenes = [...document.querySelectorAll('.scene')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Which scene is in front. While the page glides, it is the scene it is heading for, so the piece starts changing at once.
+let target = 0, heading = null;
+const aim = () => {
+  const mid = innerHeight / 2;
+  let best = 1e9;
+  if (heading !== null) target = heading;
+  else scenes.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < best) { best = d; target = i; } });
+  scenes.forEach((el, i) => el.classList.toggle('is-on', i === target));
+  story.dataset.at = target;
+};
+addEventListener('scroll', aim, { passive: true });
+createGlide(scenes, document.querySelector('.rest'), calm, i => { heading = i; aim(); });
+aim();
 const GOLD = { white: new THREE.Color(0xdfe3e5), yellow: new THREE.Color(0xf0cd8a) };
 const GROUND = ['#cfe3e7', '#edf0ee', '#c3dadd', '#e4e2d8', '#12303b'].map(c => new THREE.Color(c));
 
@@ -58,15 +73,7 @@ function start() {
   size(); addEventListener('resize', size);
 
   // Which scene is in front decides the target; the move itself always plays through.
-  let target = 0, s = 0, speed = 0;
-  const aim = () => {
-    const mid = innerHeight / 2;
-    let best = 1e9;
-    scenes.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < best) { best = d; target = i; } });
-    scenes.forEach((el, i) => el.classList.toggle('is-on', i === target));
-    story.dataset.at = target;
-  };
-  addEventListener('scroll', aim, { passive: true }); aim(); s = target;
+  let s = target, speed = 0;
 
   // Drag to turn, with a little momentum. The piece settles back when let go for a while.
   let yaw = 0, pitch = 0, vy = 0, vp = 0, held = null;
@@ -93,7 +100,7 @@ function start() {
   function draw(time, dt) {
     if (calm.matches) { s = target; speed = 0; }
     else {                                                              // critically damped spring
-      const w = 5.2, x = s - target, a = (speed + w * x) * dt, e = Math.exp(-w * dt);
+      const w = 4.2, x = s - target, a = (speed + w * x) * dt, e = Math.exp(-w * dt);
       s = target + (x + a) * e; speed = (speed - w * a) * e;
     }
     s = clamp(s, 0, 4);

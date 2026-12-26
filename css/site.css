@@ -1,7 +1,7 @@
 @font-face { font-family: Jost; src: url(../fonts/jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root { --ink: #12303b; --soft: #44606a; --ice: #cfe3e7; --line: #c9d6d9; --pad: clamp(20px, 4.4vw, 72px); --ease: cubic-bezier(.2, .7, .2, 1); }
 * { box-sizing: border-box; margin: 0; }
-html:has(.story) { scroll-snap-type: y proximity; } .scene { scroll-snap-align: start; }
+@media (hover: none) { html:has(.story) { scroll-snap-type: y mandatory; } .scene, .rest { scroll-snap-align: start; scroll-snap-stop: always; } .home .foot { scroll-snap-align: end; } }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { font: 400 18px/1.55 Jost, 'Century Gothic', sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }

@@ -89,6 +89,7 @@ page('index.html','Vaarya | Natural diamond jewelry, handmade in New York','Natu
   </section>
 {scenes}
 </div>
+<div class="rest">
 <section class="picks wrap" aria-labelledby="picks-h">
   <h2 id="picks-h">From everyday studs to a bridal set</h2>
   <ul class="grid">{''.join(card(h) for h in picks)}</ul>
@@ -108,7 +109,8 @@ page('index.html','Vaarya | Natural diamond jewelry, handmade in New York','Natu
     <div><dt>Looked after for life</dt><dd>Cleaning, polishing, diamond tightening and rhodium plating at no charge. <a href="care.html#warranty">Warranty</a></dd></div>
     <div><dt>Checked by a lab</dt><dd>Independently certified natural diamonds. Each listing names the lab. <a href="care.html#certificates">Certificates</a></dd></div>
   </dl>
-</section>''','<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="js/gem.js"><link rel="modulepreload" href="js/pieces.js">\n<script type="module" src="js/stage.js"></script>','home')
+</section>
+</div>''','<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="js/gem.js"><link rel="modulepreload" href="js/pieces.js"><link rel="modulepreload" href="js/glide.js">\n<script type="module" src="js/stage.js"></script>','home')
 
 page('shop.html','Shop diamond jewelry | Vaarya','Browse Vaarya rings, pendants, earrings and cufflinks by metal and price.','''
 <section class="shop wrap">
