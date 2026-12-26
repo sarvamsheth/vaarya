@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop diamond jewelry | Vaarya</title>
+<meta name="description" content="Browse Vaarya rings, pendants, earrings and cufflinks by metal and price.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cfe3e7">
+<link rel="icon" href="img/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/shop.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Vaarya home"></a>
+  <nav aria-label="Main"><ul><li><a href="shop.html?in=rings">Rings</a></li><li><a href="shop.html?in=pendants">Pendants</a></li><li><a href="shop.html?in=earrings">Earrings</a></li><li><a href="shop.html?in=men">For men</a></li><li><a href="care.html">Care</a></li></ul></nav>
+</header>
+<main id="main">
+
+<section class="shop wrap">
+  <h1>All jewelry</h1>
+  <form class="filters" aria-label="Filter the jewelry">
+    <fieldset class="tabs"><legend class="sr">Type of jewelry</legend>
+      <label><input type="radio" name="in" value="" checked><span>Everything</span></label><label><input type="radio" name="in" value="rings"><span>Rings</span></label>
+      <label><input type="radio" name="in" value="pendants"><span>Pendants</span></label><label><input type="radio" name="in" value="earrings"><span>Earrings</span></label>
+      <label><input type="radio" name="in" value="men"><span>For men</span></label></fieldset>
+    <label>Gold <select name="metal"><option value="">Any color</option><option value="white">White</option><option value="yellow">Yellow</option><option value="two-tone">Two-tone</option></select></label>
+    <label>Price <select name="price"><option value="">Any price</option><option value="0-999">Under $1,000</option><option value="1000-1999">$1,000 to $1,999</option><option value="2000-99999">$2,000 and up</option></select></label>
+    <label>Order <select name="sort"><option value="">Lowest price first</option><option value="down">Highest price first</option></select></label>
+  </form>
+  <p class="count" aria-live="polite"></p>
+  <ul class="grid" id="list"></ul>
+</section>
+<dialog class="piece" aria-labelledby="piece-h"></dialog>
+<noscript><p class="wrap">This page needs JavaScript. You can also browse <a href="https://www.vaarya.com">vaarya.com</a>.</p></noscript>
+</main>
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Vaarya home"></a>
+  <ul>
+    <li><a href="shop.html">All jewelry</a></li><li><a href="care.html#shipping">Shipping</a></li><li><a href="care.html#returns">Returns</a></li>
+    <li><a href="care.html#warranty">Warranty</a></li><li><a href="care.html#certificates">Certificates</a></li><li><a href="https://www.vaarya.com/pages/terms-conditions">Terms</a></li>
+  </ul>
+  <ul>
+    <li><a href="mailto:sales@vaarya.com">sales@vaarya.com</a></li><li><a href="https://www.instagram.com/vaaryajewels/">Instagram</a></li><li><a href="https://www.facebook.com/vaaryajewels/">Facebook</a></li>
+  </ul>
+</footer>
+</body>
+</html>
