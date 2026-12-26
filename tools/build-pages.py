@@ -50,7 +50,7 @@ def label(p): return {'white':'White gold','yellow':'Yellow gold','two-tone':'Tw
 def card(h):
     p = cat[at[h]]; i = at[h]
     return f'''<li><a class="card" href="shop.html#{h}"><span class="shot"><img src="img/products/{i:02d}-0.webp" alt="{p['kind']} in {label(p).lower()}" width="900" height="900" loading="lazy"><img src="img/products/{i:02d}-1.webp" alt="" width="900" height="900" loading="lazy"></span>
-<span class="name">{p['kind']}</span><span class="price">{money(p['price'])}</span><span class="spec">{p['carat'].replace('.00','')} ct, {label(p).lower()}{'' if p['available'] else ', sold out'}</span></a></li>'''
+<span class="name">{p['kind']}</span><span class="spec">{p['carat'].replace('.00','')} ct, {label(p).lower()}{'' if p['available'] else ', sold out'}</span></a></li>'''
 
 def scene(n, id, h2, text, white, yellow, name, spec, more):
     p = cat[at[white]]; y = f' data-yellow="{yellow}"' if yellow else ''
@@ -59,7 +59,7 @@ def scene(n, id, h2, text, white, yellow, name, spec, more):
   <img class="still" src="img/products/{at[white]:02d}-0.webp" alt="{name}" width="900" height="900" loading="lazy">
   <div class="say"><h2 id="{id}-h">{h2}</h2><p>{text}</p></div>
   <div class="buy">
-    <p><strong>{name}</strong><br>{spec}<br>{money(p['price'])}</p>
+    <p><strong>{name}</strong><br>{spec}</p>
     <p class="go"><a class="btn" href="shop.html#{white}"{w}{y}>See this piece</a><a class="link" href="shop.html?in={id}">{more}</a></p>
   </div>
 </section>'''
@@ -90,7 +90,7 @@ page('index.html','Vaarya | Natural diamond jewelry, handmade in New York','Natu
 {scenes}
 </div>
 <section class="picks wrap" aria-labelledby="picks-h">
-  <h2 id="picks-h">From {money(min(p['price'] for p in cat))} studs to a bridal set</h2>
+  <h2 id="picks-h">From everyday studs to a bridal set</h2>
   <ul class="grid">{''.join(card(h) for h in picks)}</ul>
   <p><a class="btn" href="shop.html">See all {len(cat)} pieces</a></p>
 </section>

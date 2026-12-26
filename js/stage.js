@@ -77,8 +77,8 @@ function start() {
   });
   addEventListener('pointermove', e => {
     if (!held) return;
-    vy = (e.clientX - held.x) * .008; vp = e.pointerType === 'mouse' ? (e.clientY - held.y) * .006 : 0;
-    yaw += vy; pitch = clamp(pitch + vp, -1.1, 1.1); held = { x: e.clientX, y: e.clientY };
+    vy = clamp((e.clientX - held.x) * .006, -.05, .05); vp = e.pointerType === 'mouse' ? (e.clientY - held.y) * .006 : 0;
+    yaw += (e.clientX - held.x) * .006; pitch = clamp(pitch + vp, -1.1, 1.1); held = { x: e.clientX, y: e.clientY };
   });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = null; story.classList.remove('is-held'); });
 
@@ -99,7 +99,7 @@ function start() {
     s = clamp(s, 0, 4);
     intro.t = Math.min(1, intro.t + dt / 1.6);
     if (!held) {
-      yaw += vy; pitch += vp; vy *= Math.exp(-3.2 * dt); vp *= Math.exp(-5 * dt);
+      yaw += vy; pitch += vp; vy *= Math.exp(-7 * dt); vp *= Math.exp(-5 * dt);
       if (Math.abs(vy) < .002) yaw += (Math.round(yaw / (Math.PI * 2)) * Math.PI * 2 - yaw) * (1 - Math.exp(-.9 * dt));
       pitch *= Math.exp(-1.2 * dt);
     }
@@ -108,8 +108,9 @@ function start() {
     head.position.set(mix(p => p.x) * unit * W / H, mix(p => p.y) * unit + Math.sin(t * .8) * .25, 0);
     head.scale.setScalar(mix(p => p.size) * half / 10 * (.5 + .5 * inn));
     const loose = 1 - clamp(s);                                         // the bare stone turns more freely
-    head.rotation.set(mix(p => p.turn[0]) + Math.sin(t * .55) * .05 + pitch,
-      mix(p => p.turn[1]) + Math.sin(t * .42) * (.16 + loose * .2) + yaw + move * .9, mix(p => p.turn[2]) + t * .12 * loose + (1 - inn) * -2.2);
+    head.rotation.set(mix(p => p.turn[0]) + Math.sin(t * .55) * .025 + pitch,
+      mix(p => p.turn[1]) + Math.sin(t * .42) * (.05 + loose * .2) + yaw + move * .3, mix(p => p.turn[2]) + (1 - inn) * -1.2);
+    parts.stone.rotation.z += dt * .1 * loose * !calm.matches;          // about its own axis, so nothing has to unwind later
     head.visible = s < 3.9;
 
     parts.halo.grow(clamp((s - .3) * 1.7));
@@ -119,7 +120,7 @@ function start() {
     twin.visible = pair > .01;
     twin.position.copy(head.position).add(new THREE.Vector3(k * (tall ? .84 : .62) * unit * W / H, 0, 0));
     twin.scale.copy(head.scale).multiplyScalar(Math.max(k, .001));
-    twin.rotation.set(.1 + pitch, 1.02 - Math.sin(t * .42) * .16 + yaw, 0);
+    twin.rotation.set(.1 + pitch, 1.02 - Math.sin(t * .42) * .05 + yaw, 0);
     twinParts.forEach(p => p.grow(pair));
 
     const men = near(4), m = ease(men);
@@ -128,7 +129,7 @@ function start() {
       const c = tall ? 0 : .44, off = tall ? .4 : .22;
       l.position.set((c + (i ? off : -off)) * unit * W / H, ((tall ? .42 : .06) - (1 - m) * 1.9 + Math.sin(t * .7 + i) * .012) * unit, i ? -4 : 0);
       l.scale.setScalar(half / 10 * (tall ? .4 : .46));
-      l.rotation.set(.08 + pitch, (i ? -.95 : .28) + Math.sin(t * .45 + i) * .16 + yaw + (1 - m) * 2.4, i ? .05 : -.04);
+      l.rotation.set(.08 + pitch, (i ? -.95 : .28) + Math.sin(t * .45 + i) * .05 + yaw + (1 - m) * .8, i ? .05 : -.04);
     });
 
     metal.color.lerp(gold, 1 - Math.exp(-6 * dt));
@@ -149,7 +150,7 @@ function start() {
   });
   document.documentElement.classList.add('has-3d');
   if (new URLSearchParams(location.search).has('debug'))
-    window.vaarya = { renderer, jump(i, turn = 0) { target = s = i; speed = 0; yaw = turn; intro.t = 1; for (let n = 0; n < 40; n++) draw(1, .05); }, at: () => ({ s, target, sharp }) };
+    window.vaarya = { renderer, jump(i, turn = 0) { target = s = i; speed = 0; yaw = turn; intro.t = 1; for (let n = 0; n < 40; n++) draw(1, .05); }, at: () => ({ s, target, sharp, turn: head.rotation.toArray().slice(0, 3) }) };
 }
 
 try { start(); } catch (e) { console.warn('3D is off, showing photos instead.', e); document.documentElement.classList.add('no-3d'); }
